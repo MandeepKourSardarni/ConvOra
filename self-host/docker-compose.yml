@@ -1,0 +1,17 @@
+# Optional. Convora works without any server. Ports are open to this computer only.
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    ports: ["127.0.0.1:5000:5000"]
+    environment:
+      LT_LOAD_ONLY: en,zh,zt,hi,fr,es
+    volumes: ["lt-models:/home/libretranslate/.local"]
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["127.0.0.1:11434:11434"]
+    environment:
+      OLLAMA_ORIGINS: "*"
+    volumes: ["ollama:/root/.ollama"]
+volumes:
+  lt-models:
+  ollama:

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+# Copied from node_modules at build time (npm run runtime)
+public/engine/
+public/ort/
+# Downloaded at build time (npm run models)
+public/models/*
+!public/models/.gitkeep
+tests/e2e/out/
+.env*
+*.local
+.DS_Store

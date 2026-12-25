@@ -1,0 +1,5 @@
+{
+  "$comment": "Language packs published with your site. Each language needs two models (to and from English). See docs/LANGUAGES.md for sizes. GitHub Pages sites should stay under 1 GB in total.",
+  "languages": ["zh", "hi", "fr", "es"],
+  "optional": ["zh_hant", "ar", "ja", "ko", "de", "pt", "ru", "it", "ur", "bn", "ta"]
+}

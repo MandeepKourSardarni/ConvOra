@@ -1,0 +1,39 @@
+{
+  "name": "convora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free, open-source, real-time two-way voice interpreter that runs in the browser.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run runtime && vite",
+    "runtime": "node scripts/copy-runtime.mjs",
+    "models": "node scripts/fetch-models.mjs",
+    "build": "npm run runtime && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
+    "fxtranslate": "0.5.1",
+    "lucide-react": "^1.96.0",
+    "opencc-js": "^1.4.2",
+    "pinyin-pro": "^3.29.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
