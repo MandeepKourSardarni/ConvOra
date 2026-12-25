@@ -7,7 +7,7 @@ const speaker = (name: string, lang: string, target: string): SpeakerConfig => (
 export const DEFAULTS: Settings = {
   speakers: [speaker('Speaker 1', 'zh', 'en'), speaker('Speaker 2', 'en', 'zh')],
   liveSource: 0, liveMode: 'simultaneous', talkMode: 'auto', style: 'complete', context: 'general', customTerms: [],
-  profile: 'normal', headphones: false, speechEngine: 'auto', whisperModel: 'base', translateEngine: 'auto', allowOnline: false,
+  profile: 'normal', headphones: false, takeTurns: true, speechEngine: 'auto', whisperModel: 'base', translateEngine: 'auto', allowOnline: false,
   libreUrl: '', aiUrl: '', aiModel: '', micPrimer: 'auto', saveSessions: false, theme: 'system', contrast: false, textScale: 1,
   autoScroll: true, pinyin: false, favourites: ['en', 'zh', 'hi', 'pa', 'fr', 'es'], recentPairs: [], consentSeen: false,
 };

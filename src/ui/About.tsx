@@ -39,7 +39,7 @@ export function About() {
 
       <section><h2>Built with</h2>
         <p>Mozilla’s Firefox Translations models and the fxtranslate engine (MPL-2.0), OpenAI Whisper (Apache-2.0 and MIT) through Transformers.js (Apache-2.0) and ONNX Runtime (MIT), pinyin-pro (MIT), React (MIT), Lucide icons (ISC) and Instrument Sans (OFL-1.1). ConvOra’s own code is MIT licensed.</p>
-        <p className="hint">Version 1.0.1</p>
+        <p className="hint">Version 1.1.0</p>
       </section>
     </main>
   );

@@ -15,7 +15,7 @@ Tested in December 2026 on Chromium (Linux), using the production build served f
 | 1 | Detailed Mandarin, progressive English text and voice | Works in tests | Text while talking, voice at pauses. Not tested on a device |
 | 2 | English reply played in Mandarin | Works in tests | Not tested on a device |
 | 3 | Hindi speaker with Mandarin speaker | Partly tested: Mandarin to Hindi works. Hindi to Mandarin uses a model that could not be downloaded here | Not tested on a device |
-| 4 | Long conversation without pressing buttons | Works: ten turns in a row, and automatic language switching with Whisper | One tap to switch speakers with browser recognition |
+| 4 | Long conversation without pressing buttons | Works: ten turns in a row, and automatic language switching with Whisper | Works in simulation with automatic turn taking. Not confirmed on a device |
 | 5 | Voice off, captions continue | Works in tests | Not tested on a device |
 | 6 | New phrases spoken without pressing play | Works in tests | Not tested on a device |
 | 7 | Does not translate its own voice | Works in tests, with typed echoes. Not tested with real loudspeakers | Microphone is closed during playback |
@@ -37,3 +37,7 @@ CHROMIUM=/path/to/chrome npm run test:e2e
 ```
 
 Add `WHISPER_DIR` (a folder containing `Xenova/whisper-tiny`) and `AUDIO_WAV` (a recording with Mandarin, then English) to include the real-speech check.
+
+## Simulated iPhone faults
+
+`CHROMIUM=/path/to/chrome node tests/e2e/iphone.mjs` holds 16-sentence conversations and 8-sentence live sessions against a recogniser that copies faults people report on iPhones: transcripts cleared after a pause, sessions that never end, temporary refusals, and deaf sessions. Version 1.0.1 failed 6 of 14 runs. Version 1.1.0 passes all 14. This shows that the app recovers from these faults, not that every iPhone fault is covered.

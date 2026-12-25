@@ -34,6 +34,7 @@ export class PhraseSegmenter {
   /** `text` is the whole transcript of the current recogniser session so far. */
   update(text: string, final: boolean, now: number) {
     if (text !== this.text) {
+      if (startedOver(this.text, text)) { this.flush(); this.text = ''; this.done = 0; }
       this.prev = this.text;
       this.realign(text);
       this.text = text;
@@ -97,6 +98,20 @@ export class PhraseSegmenter {
     this.done = Math.max(this.done, to);
     if (phrase && [...phrase].some(isLetter)) this.emit(phrase);
   }
+}
+
+/**
+ * iPhones clear the transcript after a pause and begin again inside the same
+ * session. That must not be mistaken for a correction of what was said before,
+ * or the new words would be taken as already translated and dropped.
+ */
+function startedOver(before: string, now: string): boolean {
+  const a = [...before].filter(isLetter).join('').toLowerCase(), b = [...now].filter(isLetter).join('').toLowerCase();
+  if (a.length < 2 || !b.length) return false;
+  let same = 0;
+  while (same < a.length && same < b.length && a[same] === b[same]) same++;
+  if (b.length <= a.length * 0.5) return true;
+  return same < Math.min(a.length, b.length) * 0.3 && b.length < a.length * 0.8;
 }
 
 const isLetter = (c: string) => /[\p{L}\p{N}\p{M}]/u.test(c);

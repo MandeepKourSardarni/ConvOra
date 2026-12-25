@@ -9,6 +9,7 @@
 **How it behaves**
 
 - The iPhone takes turns. While somebody talks you see the words and the translation. The voice plays when they pause, and the microphone is closed while it plays, so speech during playback is missed.
+- In Conversation, it listens to the other person after each translation. To stay with one person, turn off **Take turns automatically** or tap **Listen to**.
 - Locking the screen or switching apps stops listening. ConvOra pauses, keeps the transcript, and waits for Resume.
 - The live waveform stays flat with Safari's recogniser, because Safari does not share the microphone signal with two features at once.
 
@@ -21,6 +22,8 @@ Users report a WebKit problem ([bug 321436](https://bugs.webkit.org/show_bug.cgi
 3. Or choose Settings, Speech recognition, **On this device**.
 
 The Home Screen version has had more trouble with speech recognition than Safari itself. Use Safari if the icon version hears nothing.
+
+If it keeps happening, choose Settings, **Copy microphone report**, and attach it to an issue. It contains no spoken words.
 
 **Five-minute check**
 

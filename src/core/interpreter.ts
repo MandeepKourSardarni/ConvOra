@@ -1,5 +1,5 @@
 import { AudioInput } from './speech/audioInput';
-import { NativeRecognizer, nativeSpeechAvailable } from './speech/nativeRecognizer';
+import { NativeRecognizer, nativeSpeechAvailable, note } from './speech/nativeRecognizer';
 import { SpeechError, type Recognizer, type RecognizerEvents } from './speech/types';
 import { PROFILES } from './speech/vad';
 import { loadWhisper } from './speech/whisper';
@@ -91,11 +91,11 @@ class Interpreter {
     start: (u) => {
       this.echo.remember(u.text, (u.text.length * 200) / u.rate);
       if (!settings.get().headphones) this.rec?.suspend();
-      live.set({ playing: u.id }); this.refresh();
+      note('voice starts'); live.set({ playing: u.id }); this.refresh();
     },
     end: (u, ok) => {
       this.echo.remember(u.text);
-      this.playedAt = Date.now();
+      this.playedAt = Date.now(); note(ok ? 'voice ends' : 'voice failed');
       live.set({ playing: null });
       if (!ok) live.set({ notice: voicesFor(u.lang).length ? 'The voice could not play. Check the volume and try Replay.' : `This device has no ${lang(u.lang).name} voice, so the translation is shown as text only.` });
       this.refresh();
@@ -146,6 +146,7 @@ class Interpreter {
 
   pause(notice: string | null = null) {
     if (live.get().phase !== 'running') return;
+    note(notice ? 'paused by app' : 'paused');
     this.run++;
     this.stopListening();
     this.tts.clear();
@@ -192,14 +193,22 @@ class Interpreter {
     } catch (e) { if (run === this.run) this.fail(e); }
   }
 
-  /** Hands-free conversation without language detection: say who speaks next. */
+  /**
+   * Hands-free conversation without language detection: say who speaks next.
+   * The current session is allowed to finish, so nothing already said is lost.
+   */
   async listenTo(id: SpeakerId) {
-    if (live.get().active === id) return;
-    this.stopListening();
-    this.tts.clear();
-    live.set({ active: id });
-    try { await this.listen(); } catch (e) { this.fail(e); }
+    const s = live.get();
+    if (s.phase !== 'running' || (s.active === id && this.next === null)) return;
+    if (s.playing) this.tts.clear();
+    if (!this.rec?.retarget) { this.stopListening(); live.set({ active: id }); try { await this.listen(); } catch (e) { this.fail(e); } return; }
+    this.next = id;
+    live.set({ active: id, interim: '', preview: '' });
+    if (this.rec.open) this.rec.wrapUp(true);
   }
+  private next: SpeakerId | null = null;
+  /** Something was said since the microphone last changed hands. */
+  private spokeThisTurn = false;
 
   async talk(id: SpeakerId) {
     if (live.get().phase !== 'running') return;
@@ -220,10 +229,21 @@ class Interpreter {
   private async listen() {
     const st = live.get(), s = settings.get();
     const ids: SpeakerId[] = st.active === null ? [0, 1] : [st.active];
-    const on = st.mode === 'ptt' ? ids : ids.filter((i) => s.speakers[i].mic);
+    const on = st.mode === 'ptt' ? [...ids] : ids.filter((i) => s.speakers[i].mic);
     if (!on.length) { live.set({ notice: 'Both microphones are off. Turn one on to continue.' }); this.recState = 'idle'; return; }
     const langs = [...new Set(on.map((i) => s.speakers[i].lang))];
     const token = {}; this.token = token;
+    this.next = null; this.spokeThisTurn = false;
+    this.handOver = () => {
+      const now = live.get().active;
+      if (this.next === null && isMobile && settings.get().takeTurns && this.spokeThisTurn && live.get().mode === 'auto' && now !== null
+        && settings.get().speakers[1 - now].mic) this.next = (1 - now) as SpeakerId;
+      if (this.next === null) return;
+      const to = this.next; this.next = null; this.spokeThisTurn = false;
+      on.splice(0, on.length, to);
+      this.rec?.retarget?.(settings.get().speakers[to].lang);
+      live.set({ active: to });
+    };
     const mine = <A extends unknown[]>(f: (...a: A) => void) => (...a: A) => { if (this.token === token) f(...a); };
     const events: RecognizerEvents = {
       interim: mine((t) => this.interim(t)),
@@ -243,6 +263,7 @@ class Interpreter {
     await this.rec.start(langs);
   }
   private token: object = {};
+  private handOver: () => void = () => {};
 
   /** A second, silent microphone tap for the waveform. Phones do not allow two. */
   private async openMeter(token: object) {
@@ -268,21 +289,21 @@ class Interpreter {
     const run = this.run, t0 = Date.now();
     while (run === this.run && (this.tts.active || (this.toSpeak > 0 && Date.now() - t0 < 4000))) await sleep(60);
     if (primerNeeded(settings.get().micPrimer) && Date.now() - this.playedAt > 1500) await primeMicrophone();
+    // Last, so that a tap made at any moment before listening starts is respected.
+    if (run === this.run) this.handOver();
   }
 
   /** Playback waits here until talking over people, or over the microphone, is not a risk. */
   private async gate() {
-    const run = this.run;
-    let asked = false;
     for (;;) {
       const s = live.get();
-      if (run !== this.run || s.phase !== 'running') return;
+      if (s.phase !== 'running') return;
       const quiet = Date.now() - this.lastHeard;
       if (s.mode === 'ptt') { if (s.talking === null) return; }
       else if (!this.rec) return;
       else if (this.rec.exclusive) {
+        // The recogniser closes a session that lingers after the talking stopped.
         if (!this.rec.open) return;
-        if (!asked && quiet > 2500) { asked = true; this.rec.wrapUp(); }
       } else if (settings.get().headphones || (!this.rec.busy && quiet > 600)) return;
       await sleep(70);
     }
@@ -320,7 +341,7 @@ class Interpreter {
     const now = Date.now(), last = st.segments.at(-1);
     // A restarted recogniser may hand over the same words twice.
     if (last && last.speaker === speaker && squash(last.source) === squash(text) && squash(text).length > 5 && now - st.startedAt - last.end < 1500) return;
-    this.lastHeard = now;
+    this.lastHeard = now; this.spokeThisTurn = true;
     const end = now - st.startedAt;
     const seg: Segment = {
       id: uid(), speaker, from: sp[speaker].lang, to: sp[speaker].target, source: text, translation: '', status: 'translating',
@@ -413,6 +434,7 @@ class Interpreter {
     else if (this.recState === 'recognizing' || this.recState === 'hearing') status = 'recognizing';
     else if (this.translating) status = 'translating';
     else if (this.recState === 'listening') status = 'listening';
+    else if (this.recState === 'starting') status = 'starting';
     else status = 'ready';
     if (status !== s.status) live.set({ status });
   }

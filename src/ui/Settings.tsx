@@ -5,7 +5,7 @@ import { clearSessions } from '../core/history/db';
 import { interpreter, live } from '../core/interpreter';
 import { LANGUAGES, lang } from '../core/languages';
 import { isIOS } from '../core/platform';
-import { nativeSpeechAvailable } from '../core/speech/nativeRecognizer';
+import { micReport, nativeSpeechAvailable } from '../core/speech/nativeRecognizer';
 import { PROFILES } from '../core/speech/vad';
 import { WHISPER, type WhisperSize } from '../core/speech/whisper';
 import { settings, DEFAULTS } from '../core/settings';
@@ -14,7 +14,7 @@ import { BUILTIN_TERMS } from '../core/text/glossary';
 import { deletePacks, storedPacks } from '../core/translate/device';
 import { aiKey } from '../core/translate/others';
 import type { ContextId, ProfileId, Settings as S } from '../core/types';
-import { Choice, mb, Switch, toast, useAsync } from './bits';
+import { Choice, copy, mb, Switch, toast, useAsync } from './bits';
 
 const CONTEXTS: { value: ContextId; label: string }[] = [
   { value: 'general', label: 'General conversation' }, { value: 'sports', label: 'Sports and coaching' }, { value: 'education', label: 'Education' },
@@ -92,7 +92,7 @@ export function SettingsPage() {
         <p className="hint">Changes the microphone filter and how loud a voice must be. {s.speechEngine !== 'whisper' && nativeSpeechAvailable() ? 'These apply only to on-device speech recognition; the browser’s own recognition manages the microphone itself.' : ''}</p>
         <Choice label="Where you are" value={s.profile} set={(profile) => set({ profile }, true)} options={(Object.keys(PROFILES) as ProfileId[]).map((k) => ({ value: k, label: PROFILES[k].label, hint: PROFILES[k].hint }))} />
         {isIOS && <><h3>iPhone microphone fix</h3><Choice compact label="iPhone microphone fix" value={s.micPrimer} set={(micPrimer) => set({ micPrimer })} options={[{ value: 'auto', label: 'Automatic' }, { value: 'on', label: 'On' }, { value: 'off', label: 'Off' }]} />
-          <p className="hint">Plays a near-silent sound before listening, because Safari 27 can otherwise stop hearing.</p></>}
+          <p className="hint">Plays a very quiet sound before listening, because Safari can otherwise stop hearing.</p></>}
       </section>
 
       <section><h2>Translation engine</h2>
@@ -127,7 +127,10 @@ export function SettingsPage() {
         <button className="plain danger" onClick={() => void wipe()}><Trash2 aria-hidden />Delete all my data</button>
       </section>
 
-      <section><h2>What works on this device</h2><SystemCheck /></section>
+      <section><h2>What works on this device</h2><SystemCheck />
+        <h3>If listening stops</h3>
+        <p className="hint">Copy this report right after it happens and send it to whoever maintains ConvOra. It lists what the microphone did, never what anyone said.</p>
+        <button className="plain" onClick={() => void copy(micReport(), 'Report copied')}>Copy microphone report</button></section>
     </main>
   );
 }

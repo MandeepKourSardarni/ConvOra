@@ -108,8 +108,9 @@ export function useSession(kind: 'live' | 'talk') {
   };
   const start = () => {
     const l = live.get();
-    if (l.phase !== 'idle' && l.kind !== kind) end();
-    if (l.phase === 'paused' && l.kind === kind) { go(); return; }
+    // Offer to save the other conversation first; pressing Start again begins the new one.
+    if (l.phase !== 'idle' && l.kind !== kind) { const had = l.segments.length > 0; end(); if (had && !settings.get().saveSessions) return; }
+    if (l.phase === 'paused' && l.kind === kind) { void check(); return; }
     if (!settings.get().consentSeen) setStep('consent'); else void check();
   };
   const end = () => {
@@ -126,7 +127,7 @@ export function useSession(kind: 'live' | 'talk') {
 }
 
 export function Notices() {
-  const { error, notice, active, kind, phase } = useStore(live, (s) => s);
+  const { error, notice, phase } = useStore(live, (s) => s);
   const HELP: Record<string, string> = {
     denied: isMobile ? 'On iPhone: tap the page menu next to the address, then Website Settings, and set Microphone to Allow. Then press Resume.' : 'Click the microphone or lock icon next to the address, allow the microphone, then press Resume.',
     service: 'You can also switch to the on-device speech model in Settings.',
@@ -140,7 +141,9 @@ export function Notices() {
   return (
     <div className={`banner${error ? ' bad' : ''}`} role="alert">
       <p>{error ? <><b>{error.message}</b> {HELP[error.code]}</> : notice}</p>
-      {!error && phase === 'running' && notice?.includes('restart the microphone') && kind && active !== undefined && <button className="link" onClick={() => { interpreter.dismiss(); void interpreter.reconfigure(); }}>Restart microphone</button>}
+      {!error && phase === 'running' && notice?.startsWith('Nothing has been heard') && <>
+        <button className="link" onClick={() => { interpreter.dismiss(); void interpreter.reconfigure(); }}>Restart microphone</button>
+        <button className="link" onClick={() => { interpreter.pause('Listening will now happen on this device. Press Resume to set it up.'); settings.set({ speechEngine: 'whisper' }); }}>Use on-device listening</button></>}
       <button className="link" onClick={() => interpreter.dismiss()}>Dismiss</button>
     </div>
   );

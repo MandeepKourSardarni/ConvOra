@@ -6,7 +6,7 @@ import { settings } from '../core/settings';
 import type { Status } from '../core/types';
 
 export const STATUS: Record<Status, string> = {
-  ready: 'Ready', listening: 'Listening', recognizing: 'Recognizing speech', translating: 'Translating', speaking: 'Playing translation',
+  ready: 'Ready', starting: 'Getting the microphone ready', listening: 'Listening', recognizing: 'Recognizing speech', translating: 'Translating', speaking: 'Playing translation',
   paused: 'Paused', downloading: 'Loading language model', interrupted: 'Connection interrupted', unavailable: 'Unavailable on this device',
 };
 
@@ -57,7 +57,7 @@ export function Bridge({ onStart, onEnd, kind, extra }: { onStart: () => void; o
   return (
     <section className={`bridge ${s.phase}${hot ? ' hot' : ''}`} aria-label="Conversation controls">
       <Strands />
-      <div className="status" role="status">{hot && <span className="dot" />}{STATUS[s.status]}{s.status === 'listening' && who}</div>
+      <div className="status" role="status">{hot && <span className="dot" />}{STATUS[s.status]}{(s.status === 'listening' || s.status === 'recognizing') && who}</div>
       <div className="controls">
         {s.phase === 'idle' || !here
           ? <button className="start" onClick={onStart}><Mic aria-hidden />{kind === 'live' ? 'Start listening' : 'Start live conversation'}</button>

@@ -17,9 +17,18 @@ if (synth()) {
 }
 export const onVoices = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 
+/** The English voices ConvOra offers, best first. Others are used only if a device has none of these. */
+const ENGLISH = ['samantha', 'daniel', 'moira', 'tessa', 'rishi'];
+
 const norm = (s: string) => s.replace('_', '-').toLowerCase();
 /** Voices that can read this language, most natural first. */
 export function voicesFor(code: string): SpeechSynthesisVoice[] {
+  if (code === 'en') {
+    const place = (v: SpeechSynthesisVoice) => ENGLISH.findIndex((n) => new RegExp(`^${n}\\b`, 'i').test(v.name));
+    const better = (v: SpeechSynthesisVoice) => (/premium|enhanced/i.test(v.name) ? 0 : 1);
+    const chosen = voices.filter((v) => /^en/i.test(v.lang) && place(v) >= 0).sort((a, b) => place(a) - place(b) || better(a) - better(b));
+    if (chosen.length) return chosen;
+  }
   const want = lang(code).voices.map(norm);
   const rank = (v: SpeechSynthesisVoice) => {
     const l = norm(v.lang), i = want.findIndex((w) => l === w || (w.length <= 3 && l.startsWith(w + '-')));
@@ -48,18 +57,27 @@ export function chunk(text: string, max = 180): string[] {
   return out;
 }
 
-function say(text: string, code: string, rate: number, voiceURI: string, volume = 1): Promise<'ok' | 'failed'> {
+async function say(text: string, code: string, rate: number, voiceURI: string): Promise<'ok' | 'failed'> {
+  const r = await sayOnce(text, code, rate, voiceURI);
+  if (r !== 'stuck') return r;
+  // iPhones can leave speech waiting forever after an interruption. Clearing the queue frees it.
+  synth()?.cancel();
+  await new Promise((f) => setTimeout(f, 120));
+  return (await sayOnce(text, code, rate, voiceURI)) === 'ok' ? 'ok' : 'failed';
+}
+
+function sayOnce(text: string, code: string, rate: number, voiceURI: string, volume = 1): Promise<'ok' | 'failed' | 'stuck'> {
   return new Promise((done) => {
     const s = synth();
     if (!s) return done('failed');
     const u = new SpeechSynthesisUtterance(text);
-    const v = voices.find((x) => x.voiceURI === voiceURI) ?? voicesFor(code)[0];
+    const list = voicesFor(code), v = list.find((x) => x.voiceURI === voiceURI) ?? list[0];
     if (v) u.voice = v;
     u.lang = v?.lang.replace('_', '-') ?? lang(code).speech;
     u.rate = rate; u.volume = volume;
     let started = false, over = false;
     const t0 = Date.now();
-    const finish = (r: 'ok' | 'failed') => { if (!over) { over = true; clearInterval(watch); done(r); } };
+    const finish = (r: 'ok' | 'failed' | 'stuck') => { if (!over) { over = true; clearInterval(watch); done(r); } };
     u.onstart = () => { started = true; };
     u.onend = () => finish('ok');
     u.onerror = (e) => finish(e.error === 'canceled' || e.error === 'interrupted' ? 'ok' : 'failed');
@@ -67,9 +85,9 @@ function say(text: string, code: string, rate: number, voiceURI: string, volume 
     const longest = 6000 + (text.length * 260) / rate;
     const watch = setInterval(() => {
       const age = Date.now() - t0;
-      if ((started && age > 1200 && !s.speaking && !s.pending) || (!started && age > 5000) || age > longest) {
+      if ((started && age > 1200 && !s.speaking && !s.pending) || (!started && age > 2500) || age > longest) {
         if (s.speaking) s.cancel();
-        finish(started ? 'ok' : 'failed');
+        finish(started ? 'ok' : 'stuck');
       }
     }, 300);
     (globalThis as any).__convoraUtterance = u; // stops Safari from collecting it early
@@ -88,11 +106,14 @@ export function unlockSpeech() {
 }
 
 /**
- * Safari 27 on iPhone can hand back a deaf microphone. Reports to WebKit (bug
- * 321436) say a short utterance right before listening prevents it.
+ * iPhones can hand back a deaf microphone when nothing was played since the last
+ * session. Reports to WebKit (bug 321436) say speech right before listening
+ * prevents it, so a very quiet sound is played when no translation was.
  */
-export const primerNeeded = (setting: 'auto' | 'on' | 'off') => setting === 'on' || (setting === 'auto' && isIOS && safariMajor >= 27);
-export const primeMicrophone = () => Promise.race([say('.', 'en', 2, '', 0.01), new Promise((r) => setTimeout(r, 1500))]);
+export const primerNeeded = (setting: 'auto' | 'on' | 'off') => setting === 'on' || (setting === 'auto' && isIOS && safariMajor >= 26);
+export async function primeMicrophone() {
+  await Promise.race([sayOnce('.', 'en', 2, '', 0.02), new Promise((r) => setTimeout(r, 700))]);
+}
 
 export interface SpeakerEvents {
   start(u: Utterance): void;

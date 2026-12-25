@@ -23,7 +23,9 @@ export interface Recognizer {
   readonly exclusive: boolean;
   readonly open: boolean;
   /** Ask the current session to finish without ending the conversation. */
-  wrapUp(): void;
+  wrapUp(gentle?: boolean): void;
+  /** Listen for another language from the next session on, without cutting this one. */
+  retarget?(code: string): void;
 }
 export type SpeechErrorCode = 'denied' | 'no-mic' | 'service' | 'network' | 'language' | 'unsupported' | 'interrupted' | 'stuck' | 'model';
 export class SpeechError extends Error {

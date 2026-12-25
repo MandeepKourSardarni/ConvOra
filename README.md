@@ -136,7 +136,7 @@ See [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 
 - Machine translation makes mistakes. Do not rely on it alone for medical, legal or safety matters.
 - Routes through English, such as Hindi to Mandarin, lose more meaning than direct ones.
-- Browser recognition hears one language at a time, so hands-free conversation needs one tap to switch speakers. The on-device speech model switches by itself.
+- Browser recognition hears one language at a time, so on phones ConvOra turns to the other person after each translation, and one tap changes that. On computers, tap to switch. The on-device speech model switches by itself.
 - The smallest Whisper model is weak in Mandarin: in our test it recognised the language correctly but got most of the words wrong. Use Medium or Large.
 - Environment profiles affect on-device recognition only. The browser's recogniser controls the microphone itself.
 - "Natural" and "Quick summary" need your own AI model. "Key points" selects phrases without rewriting them.
@@ -145,7 +145,7 @@ See [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 ## Tests
 
 ```bash
-npm test                              # 33 unit tests
+npm test                              # 35 unit tests
 npm run build
 CHROMIUM=/path/to/chrome npm run test:e2e   # browser checks; see docs/TESTING.md
 ```

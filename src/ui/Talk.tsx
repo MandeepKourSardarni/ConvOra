@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUpDown, Copy, Mic, MicOff, RotateCcw, Settings2, Smartphone, Volume2, VolumeX, X } from 'lucide-react';
-import { interpreter, live } from '../core/interpreter';
+import { chosenEngine, interpreter, live } from '../core/interpreter';
+import { isMobile } from '../core/platform';
 import { lang } from '../core/languages';
 import { settings, setSpeaker, swapLanguages } from '../core/settings';
 import { useStore } from '../core/store';
@@ -136,7 +137,7 @@ export function Talk() {
   const { start, end, ui } = useSession('talk');
   const [face, setFace] = useState(false);
   const mode = useStore(settings, (s) => s.talkMode), engine = useStore(live, (s) => s.engine), running = useStore(live, (s) => s.phase === 'running');
-  const recent = useStore(settings, (s) => s.recentPairs);
+  const recent = useStore(settings, (s) => s.recentPairs), turns = useStore(settings, (s) => s.takeTurns);
   return (
     <main className={`talkpage${running ? ' on' : ''}`}>
       <div className="bar">
@@ -147,6 +148,7 @@ export function Talk() {
         </div>
       </div>
       {!running && recent.length > 1 && <div className="recent" aria-label="Recent language pairs">{recent.map(([a, b]) => <button key={a + b} onClick={() => { setSpeaker(0, { lang: a }); setSpeaker(1, { lang: b }); }}>{lang(a).name.replace(/ \(.*/, '')} and {lang(b).name.replace(/ \(.*/, '')}</button>)}</div>}
+      {mode === 'auto' && isMobile && chosenEngine() === 'native' && !running && <Switch on={turns} set={(takeTurns) => settings.set({ takeTurns })} label="Take turns automatically" hint="After each translation, listen to the other person. Tap “Listen to” to change." />}
       {running && mode === 'auto' && engine === 'native' && <p className="hint">Tap “Listen to” when the other person speaks. The on-device speech model in Settings can tell who is speaking by itself.</p>}
       <Notices />
       <Panel id={0} />

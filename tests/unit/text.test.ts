@@ -37,6 +37,17 @@ describe('phrase segmenter', () => {
     s.update('进弯道的时候，膝盖要低。出弯继续蹬冰。', true, 2100);
     expect(out).toEqual(['进弯道的时候膝盖要低', '出弯继续蹬冰']);
   });
+  it('keeps the next sentence when an iPhone clears the transcript after a pause', () => {
+    const { out, s } = seg(true); let t = 0;
+    const talk = (x: string) => { for (let i = 1; i <= x.length; i++) s.update(x.slice(0, i), false, (t += 60)); s.tick((t += 900)); };
+    talk('进弯道的时候膝盖要弯得更低'); talk('不要太早加速'); talk('重心放在左脚的外刃上');
+    expect(out).toEqual(['进弯道的时候膝盖要弯得更低', '不要太早加速', '重心放在左脚的外刃上']);
+  });
+  it('still accepts a small correction as a correction', () => {
+    const { out, s } = seg();
+    s.update('She should bend her niece more', false, 0); s.tick(900); s.update('She should bend her knees more', false, 1000); s.tick(2500);
+    expect(out).toHaveLength(1);
+  });
   it('splits a very long speech without losing any words', () => {
     const { out, s } = seg();
     const words = Array.from({ length: 90 }, (_, i) => `word${i}`);

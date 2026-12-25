@@ -7,7 +7,7 @@ export type SpeechEngine = 'auto' | 'native' | 'whisper';
 export type TranslateEngine = 'auto' | 'device' | 'chrome' | 'mymemory' | 'libre' | 'ai';
 
 export type Status =
-  | 'ready' | 'listening' | 'recognizing' | 'translating' | 'speaking'
+  | 'ready' | 'starting' | 'listening' | 'recognizing' | 'translating' | 'speaking'
   | 'paused' | 'downloading' | 'interrupted' | 'unavailable';
 
 export interface SpeakerConfig {
@@ -67,6 +67,8 @@ export interface Settings {
   customTerms: Term[];
   profile: ProfileId;
   headphones: boolean;
+  /** Browser recognition on phones: listen to the other person after each translation. */
+  takeTurns: boolean;
   speechEngine: SpeechEngine;
   whisperModel: 'tiny' | 'base' | 'small';
   translateEngine: TranslateEngine;

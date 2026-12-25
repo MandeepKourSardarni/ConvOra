@@ -29,7 +29,7 @@ export async function systemCheck(): Promise<Check[]> {
     { label: 'Work offline', state: 'serviceWorker' in navigator ? 'partial' : 'no', detail: 'After downloading, translation works offline. Browser speech recognition may still need internet.' },
     { label: 'Listen in the background', state: 'no', detail: 'Web apps cannot listen while the screen is locked or another app is open.' },
     { label: 'Memory and storage', state: mem !== undefined && mem < 4 ? 'partial' : 'yes', detail: [mem ? `About ${mem} GB of memory reported` : 'The browser does not report memory', space].filter(Boolean).join('. ') + '.' },
-    ...(isSafari && isIOS && safariMajor >= 27 ? [{ label: 'iPhone microphone issue', state: 'partial' as const, detail: 'Safari 27 can stop hearing after audio plays. ConvOra works around it; if it still happens, close and reopen Safari.' }] : []),
+    ...(isSafari && isIOS && safariMajor >= 26 ? [{ label: 'iPhone microphone issue', state: 'partial' as const, detail: 'Safari can stop hearing between sentences. ConvOra works around it. If it still happens, close and reopen Safari.' }] : []),
   ];
 }
 
