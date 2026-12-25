@@ -1,6 +1,6 @@
 # Optional: your own translation server
 
-Convora does not need this. It can improve quality, especially for Punjabi.
+ConvOra does not need this. It can improve quality, especially for Punjabi.
 
 `docker compose -f self-host/docker-compose.yml up -d` starts both servers on your computer:
 

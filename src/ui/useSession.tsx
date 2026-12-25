@@ -51,7 +51,7 @@ export function Prepare({ need, onReady, onClose }: { need: Preflight; onReady: 
         </> : <p>Choose another translation engine in Settings.</p>}
       </div>}
       {!need.blocked.length && !done && <>
-        <p>Convora translates on your {isMobile ? 'phone' : 'computer'}, so it needs {[left.packs && 'a language pack', left.whisper && 'a speech model'].filter(Boolean).join(' and ')}. After this download it is stored for next time.</p>
+        <p>ConvOra translates on your {isMobile ? 'phone' : 'computer'}, so it needs {[left.packs && 'a language pack', left.whisper && 'a speech model'].filter(Boolean).join(' and ')}. After this download it is stored for next time.</p>
         <dl className="facts">
           {left.packs && <div><dt>Language pack</dt><dd>{mb(need.packs.bytes)}</dd></div>}
           {left.whisper && <div><dt>Speech model</dt><dd>about {mb(need.whisper.bytes)}</dd></div>}
@@ -75,7 +75,7 @@ function Consent({ onOk, onClose }: { onOk: () => void; onClose: () => void }) {
         <p><ShieldCheck aria-hidden /><span><b>Tell everyone they are being transcribed</b>, and get a parent’s agreement where children are speaking. In many places the law requires it.</span></p>
         <p><ShieldCheck aria-hidden /><span>{native
           ? 'Your browser turns speech into text and may send the audio to its maker (Apple, Google or Microsoft) to do it. For fully private listening, choose the on-device speech model in Settings.'
-          : 'Speech is turned into text on this device. The audio does not leave it.'} Convora never records or saves audio.</span></p>
+          : 'Speech is turned into text on this device. The audio does not leave it.'} ConvOra never records or saves audio.</span></p>
         <p><Headphones aria-hidden /><span>{isMobile && native ? 'On phones, the voice plays when the speaker pauses.' : 'With headphones, the voice can play while the other person is still talking.'}</span></p>
         <Switch on={phones} set={(v) => settings.set({ headphones: v })} label="I’m using headphones" hint="Leave off when the phone sits between you." />
       </div>

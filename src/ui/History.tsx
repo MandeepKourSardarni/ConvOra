@@ -52,7 +52,7 @@ export function History() {
       <h1>History</h1>
       {broken && <p className="warn">This browser does not allow saving, which is usual in private browsing.</p>}
       {!!all?.length && <label className="search"><Search aria-hidden /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search every transcript" aria-label="Search every transcript" /></label>}
-      {all && !all.length && <p className="empty">Saved conversations appear here. When you end one, Convora asks whether to keep the text.</p>}
+      {all && !all.length && <p className="empty">Saved conversations appear here. When you end one, ConvOra asks whether to keep the text.</p>}
       <ul className="sessions">{list.map((x) => (
         <li key={x.id}><button onClick={() => setId(x.id)}><b>{x.name}</b><span>{new Date(x.createdAt).toLocaleDateString()}, {clock(x.duration)}, {x.segments.length} phrases</span>
           <span>{x.speakers.map((p) => lang(p.lang).name.replace(/ \(.*/, '')).join(' and ')}{x.segments.some((y) => y.bookmarked) && <Bookmark aria-label="Has bookmarks" />}</span></button></li>))}</ul>

@@ -14,7 +14,7 @@ export class AudioInput {
   constructor(private profile: AudioProfile, private onBlock: ((b: Float32Array) => void) | null, private onLost: () => void) {}
 
   async open() {
-    if (!navigator.mediaDevices?.getUserMedia) throw new SpeechError('unsupported', 'This browser cannot use the microphone here. Open Convora over https.');
+    if (!navigator.mediaDevices?.getUserMedia) throw new SpeechError('unsupported', 'This browser cannot use the microphone here. Open ConvOra over https.');
     const ctx = this.ctx ??= new AudioContext();
     void ctx.resume();
     try {

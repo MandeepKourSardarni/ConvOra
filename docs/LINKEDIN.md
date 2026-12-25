@@ -1,10 +1,10 @@
 # LinkedIn description
 
-**Convora: a free voice interpreter that runs in your browser**
+**ConvOra: a free voice interpreter that runs in your browser**
 
 A long explanation in another language often reaches you as two sentences. I wanted to hear all of it, and to answer in my own language.
 
-Convora listens, translates and speaks, both ways. Open a web page, choose two languages, press Start once.
+ConvOra listens, translates and speaks, both ways. Open a web page, choose two languages, press Start once.
 
 What makes it different:
 

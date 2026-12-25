@@ -11,7 +11,7 @@ export interface Recognizer {
   start(langs: string[]): Promise<void>;
   /** Finish what is being said, then stop. */
   stop(): void;
-  /** Ignore or close the microphone while Convora is speaking. */
+  /** Ignore or close the microphone while ConvOra is speaking. */
   suspend(): void;
   resume(): void;
   /** True while somebody is in the middle of a phrase. */

@@ -3,17 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Convora: live voice interpreter</title>
-    <meta name="description" content="Convora is a free, open-source voice interpreter. Speak your language. Hear theirs in yours." />
+    <title>ConvOra: live voice interpreter</title>
+    <meta name="description" content="ConvOra is a free, open-source voice interpreter. Speak your language. Hear theirs in yours." />
     <meta name="theme-color" content="#0a1230" />
     <meta name="referrer" content="no-referrer" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Convora" />
+    <meta name="apple-mobile-web-app-title" content="ConvOra" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <script type="module" src="/src/main.tsx"></script>
   </head>
-  <body><div id="root"></div><noscript>Convora needs JavaScript to run.</noscript></body>
+  <body><div id="root"><p id="boot" style="font:17px/1.5 system-ui,sans-serif;max-width:34em;margin:20vh auto;padding:0 24px">ConvOra is loading.</p></div>
+    <script>
+      // Replaced by the app as soon as it starts. Still here after 8 seconds means it did not.
+      setTimeout(function () {
+        var b = document.getElementById('boot');
+        if (b) b.textContent = 'ConvOra could not start. Reload the page, or update your browser (iOS 16.4 or newer is needed). '
+          + 'Site owner: in the repository settings, Pages, set Source to "GitHub Actions". "Deploy from a branch" publishes the unbuilt source code, which cannot run.';
+      }, 8000);
+    </script><noscript>ConvOra needs JavaScript to run.</noscript></body>
 </html>

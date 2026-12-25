@@ -1,4 +1,4 @@
-# Optional. Convora works without any server. Ports are open to this computer only.
+# Optional. ConvOra works without any server. Ports are open to this computer only.
 services:
   libretranslate:
     image: libretranslate/libretranslate:latest

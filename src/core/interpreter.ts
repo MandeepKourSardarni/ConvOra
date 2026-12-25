@@ -424,6 +424,6 @@ export const interpreter = new Interpreter();
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
     // Phones cut the microphone in the background, so pause openly instead of failing silently.
-    if (document.hidden && isMobile) interpreter.pause('Paused because Convora was in the background. Phones do not let web apps listen there.');
+    if (document.hidden && isMobile) interpreter.pause('Paused because ConvOra was in the background. Phones do not let web apps listen there.');
   });
 }

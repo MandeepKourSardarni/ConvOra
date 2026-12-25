@@ -1,6 +1,6 @@
 # Third-party notices
 
-Convora's own code is MIT licensed. It uses, unmodified unless stated:
+ConvOra's own code is MIT licensed. It uses, unmodified unless stated:
 
 | Component | Licence | Source |
 | --- | --- | --- |

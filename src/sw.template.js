@@ -1,4 +1,4 @@
-// Convora service worker. Generated into sw.js at build time.
+// ConvOra service worker. Generated into sw.js at build time.
 const VERSION = 'convora-app-__VERSION__';
 const FILES = "__FILES__";
 

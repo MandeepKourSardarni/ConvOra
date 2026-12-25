@@ -46,7 +46,7 @@ export function App() {
     paint(); q.addEventListener('change', paint);
     return () => q.removeEventListener('change', paint);
   }, [s.theme, s.contrast, s.textScale]);
-  useEffect(() => { document.title = `${page.label}, Convora`; scrollTo(0, 0); }, [page]);
+  useEffect(() => { document.title = `${page.label}, ConvOra`; scrollTo(0, 0); }, [page]);
 
   const link = (p: (typeof PAGES)[number], short = false) => (
     <a key={p.id} href={`#/${p.id}`} aria-current={p === page ? 'page' : undefined} onClick={() => setMore(false)}><p.Icon aria-hidden /><span>{short ? p.short : p.label}</span></a>
@@ -55,9 +55,9 @@ export function App() {
   return (
     <div className="app">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector<HTMLElement>('main')?.focus(); }}>Skip to content</a>
-      <nav className="rail" aria-label="Main"><a className="brand" href="#/conversation"><Mark />Convora</a>{PAGES.map((p) => link(p))}</nav>
+      <nav className="rail" aria-label="Main"><a className="brand" href="#/conversation"><Mark />ConvOra</a>{PAGES.map((p) => link(p))}</nav>
       <div className="stage" ref={(e) => { e?.querySelector('main')?.setAttribute('tabindex', '-1'); }}>
-        {upd.ready && !running && <div className="banner"><p>A new version of Convora is ready.</p><button className="link" onClick={upd.apply}>Update now</button></div>}
+        {upd.ready && !running && <div className="banner"><p>A new version of ConvOra is ready.</p><button className="link" onClick={upd.apply}>Update now</button></div>}
         <page.Page key={page.id} />
       </div>
       <nav className="tabs" aria-label="Main">{first.map((p) => link(p, true))}

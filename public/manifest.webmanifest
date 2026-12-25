@@ -1,6 +1,6 @@
 {
-  "name": "Convora: live voice interpreter",
-  "short_name": "Convora",
+  "name": "ConvOra: live voice interpreter",
+  "short_name": "ConvOra",
   "description": "Speak your language. Hear theirs in yours.",
   "id": "./", "start_url": "./", "scope": "./",
   "display": "standalone", "orientation": "any",

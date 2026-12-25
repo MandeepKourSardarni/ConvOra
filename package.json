@@ -1,6 +1,6 @@
 {
   "name": "convora",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Free, open-source, real-time two-way voice interpreter that runs in the browser.",
   "license": "MIT",

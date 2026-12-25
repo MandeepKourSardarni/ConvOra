@@ -26,7 +26,7 @@ export class QuotaError extends Error {}
 
 /**
  * MyMemory's public API, within its documented anonymous allowance of 5,000
- * characters a day. Convora keeps count and stops before the limit.
+ * characters a day. ConvOra keeps count and stops before the limit.
  */
 const DAILY = 5000;
 const today = () => new Date().toISOString().slice(0, 10);

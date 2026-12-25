@@ -32,7 +32,7 @@ function Dictionary() {
   const pick = (v: string, set: (c: string) => void, label: string) => <select value={v} aria-label={label} onChange={(e) => set(e.target.value)}>{LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}</select>;
   const built = BUILTIN_TERMS.filter((t) => t.context === context);
   return <>
-    <p className="hint">Tell Convora how names and special words must be translated. If a word cannot be fitted into a sentence, you see a note instead of a guess.</p>
+    <p className="hint">Tell ConvOra how names and special words must be translated. If a word cannot be fitted into a sentence, you see a note instead of a guess.</p>
     <form className="termform" onSubmit={(e) => { e.preventDefault(); add(); }}>
       <div>{pick(a, setA, 'First language')}<input value={x} onChange={(e) => setX(e.target.value)} placeholder="Word or phrase" aria-label={`Term in ${lang(a).name}`} /></div>
       <div>{pick(b, setB, 'Second language')}<input value={y} onChange={(e) => setY(e.target.value)} placeholder="Must be translated as" aria-label={`Term in ${lang(b).name}`} /></div>
@@ -80,7 +80,7 @@ export function SettingsPage() {
       </section>
 
       <section><h2>Listening</h2>
-        <Switch on={s.headphones} set={(headphones) => set({ headphones })} label="I’m using headphones" hint={isIOS ? 'iPhone still takes turns with its own speech recognition.' : 'Lets Convora listen and speak at the same time.'} />
+        <Switch on={s.headphones} set={(headphones) => set({ headphones })} label="I’m using headphones" hint={isIOS ? 'iPhone still takes turns with its own speech recognition.' : 'Lets ConvOra listen and speak at the same time.'} />
         <h3>Speech recognition</h3>
         <Choice label="Speech recognition" value={s.speechEngine === 'auto' ? (nativeSpeechAvailable() ? 'native' : 'whisper') : s.speechEngine} set={(speechEngine) => set({ speechEngine }, true)} options={[
           { value: 'native', label: 'Browser', hint: 'Fast, with live words. May send audio to your browser maker.', disabled: !nativeSpeechAvailable() },
@@ -121,7 +121,7 @@ export function SettingsPage() {
       </section>
 
       <section><h2>Privacy and storage</h2>
-        <Switch on={s.saveSessions} set={(saveSessions) => set({ saveSessions })} label="Save every conversation automatically" hint="Text only, on this device. When off, Convora asks each time." />
+        <Switch on={s.saveSessions} set={(saveSessions) => set({ saveSessions })} label="Save every conversation automatically" hint="Text only, on this device. When off, ConvOra asks each time." />
         <p>{packs.length ? `Language models stored here: ${packs.map((p) => p.key).join(', ')} (${mb(packs.reduce((n, p) => n + p.bytes, 0))}).` : 'No language models are stored on this device yet.'}</p>
         {packs.length > 0 && <button className="plain" onClick={() => void deletePacks().then(() => { setPacks([]); toast('Language models removed'); })}>Remove language models</button>}
         <button className="plain danger" onClick={() => void wipe()}><Trash2 aria-hidden />Delete all my data</button>

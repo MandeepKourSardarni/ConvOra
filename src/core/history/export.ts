@@ -34,7 +34,7 @@ export function toCsv(s: Session): string {
   // The byte-order mark makes Excel read Chinese and Hindi correctly.
   return '\ufeff' + [['Start', 'End', 'Speaker', 'From', 'Original', 'To', 'Translation', 'Bookmarked', 'Notes'], ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 }
-export const toJson = (s: Session) => JSON.stringify({ app: 'Convora', version: 1, ...s }, null, 2);
+export const toJson = (s: Session) => JSON.stringify({ app: 'ConvOra', version: 1, ...s }, null, 2);
 
 export function toSrt(s: Session, content: 'both' | 'original' | 'translation' = 'both'): string {
   return s.segments.map((x, i) => {

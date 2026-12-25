@@ -18,7 +18,7 @@ export async function systemCheck(): Promise<Check[]> {
   return [
     { label: 'Microphone', state: nav.mediaDevices?.getUserMedia ? 'yes' : 'no', detail: window.isSecureContext ? 'Available. The browser asks for permission when you start.' : 'Needs a secure (https) address.' },
     { label: 'Browser speech recognition', state: nativeSpeechAvailable() ? (isIOS && isStandalone ? 'partial' : 'yes') : 'no',
-      detail: nativeSpeechAvailable() ? (isIOS ? 'Uses Apple’s recogniser. Needs Dictation turned on. If it fails from the Home Screen icon, use Safari.' : 'May send audio to your browser maker’s servers.') : 'Not offered here. Convora uses the on-device model instead.' },
+      detail: nativeSpeechAvailable() ? (isIOS ? 'Uses Apple’s recogniser. Needs Dictation turned on. If it fails from the Home Screen icon, use Safari.' : 'May send audio to your browser maker’s servers.') : 'Not offered here. ConvOra uses the on-device model instead.' },
     { label: 'On-device speech model', state: simd ? 'yes' : 'no', detail: simd ? 'Whisper can run here. Bigger sizes need more memory.' : 'This browser lacks WebAssembly SIMD.' },
     { label: 'On-device translation', state: simd && packs && typeof DecompressionStream !== 'undefined' ? 'yes' : 'no',
       detail: packs ? `${packs} language models published with this site.` : 'No language packs were published with this site. See the README.' },
@@ -29,7 +29,7 @@ export async function systemCheck(): Promise<Check[]> {
     { label: 'Work offline', state: 'serviceWorker' in navigator ? 'partial' : 'no', detail: 'After downloading, translation works offline. Browser speech recognition may still need internet.' },
     { label: 'Listen in the background', state: 'no', detail: 'Web apps cannot listen while the screen is locked or another app is open.' },
     { label: 'Memory and storage', state: mem !== undefined && mem < 4 ? 'partial' : 'yes', detail: [mem ? `About ${mem} GB of memory reported` : 'The browser does not report memory', space].filter(Boolean).join('. ') + '.' },
-    ...(isSafari && isIOS && safariMajor >= 27 ? [{ label: 'iPhone microphone issue', state: 'partial' as const, detail: 'Safari 27 can stop hearing after audio plays. Convora works around it; if it still happens, close and reopen Safari.' }] : []),
+    ...(isSafari && isIOS && safariMajor >= 27 ? [{ label: 'iPhone microphone issue', state: 'partial' as const, detail: 'Safari 27 can stop hearing after audio plays. ConvOra works around it; if it still happens, close and reopen Safari.' }] : []),
   ];
 }
 

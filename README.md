@@ -1,8 +1,8 @@
-# Convora
+# ConvOra
 
 **Speak your language. Hear theirs in yours.**
 
-Convora is a free, open-source voice interpreter that runs in a web browser. It listens to a person, translates what they say and reads the translation aloud, in both directions. By default the translation happens on the user's own device, with no account, API key or subscription.
+ConvOra is a free, open-source voice interpreter that runs in a web browser. It listens to a person, translates what they say and reads the translation aloud, in both directions. By default the translation happens on the user's own device, with no account, API key or subscription.
 
 **Live demo:** https://mandeepkoursardarni.github.io/ConvOra/
 
@@ -16,7 +16,7 @@ Convora is a free, open-source voice interpreter that runs in a web browser. It 
 
 When someone interprets a long explanation, it often comes back as one or two sentences, and the detail is gone. That happens with coaches, teachers, relatives and colleagues. Most translation apps do not help much, because they expect people to type, press buttons and read a screen.
 
-Convora keeps every phrase, in the original and in translation, and speaks the translation without being asked.
+ConvOra keeps every phrase, in the original and in translation, and speaks the translation without being asked.
 
 ## Features
 
@@ -25,7 +25,7 @@ Convora keeps every phrase, in the original and in translation, and speaks the t
 - **Automatic voice** with a separate switch, voice and speed for each person.
 - **Text translation** and **audio/video file translation** with timestamps.
 - **Accuracy helpers:** a number check that flags figures missing from a translation, spoken Chinese decimals converted before translation, unclear-audio marks, and custom dictionaries.
-- **Echo protection:** turn taking, browser echo cancellation, and a filter that recognises Convora's own voice.
+- **Echo protection:** turn taking, browser echo cancellation, and a filter that recognises ConvOra's own voice.
 - **History:** optional, on the device only. Search, bookmarks, notes, key points. Export to PDF (through the print dialog), text, CSV, JSON and SRT.
 - Pinyin, light and dark themes, high contrast, text size, keyboard and screen-reader support.
 - Installable, and translation works offline once a language pack is downloaded.
@@ -33,7 +33,7 @@ Convora keeps every phrase, in the original and in translation, and speaks the t
 ## Put it on GitHub Pages
 
 1. Fork this repository, or create your own and add these files to its `main` branch, including the hidden `.github` folder.
-2. Open **Settings, Pages** and set **Source** to **GitHub Actions**.
+2. Open **Settings, Pages** and set **Source** to **GitHub Actions**. ("Deploy from a branch" publishes the unbuilt source and shows a page that cannot start.)
 3. Open **Actions** and run **Build and publish**, or push any change.
 
 The workflow tests the code, downloads the language packs from Mozilla, builds the site and publishes it at https://mandeepkoursardarni.github.io/ConvOra/. Any repository name works. Free accounts need a public repository for Pages.
@@ -126,7 +126,7 @@ See [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 
 ## Privacy
 
-- Convora never records or stores audio.
+- ConvOra never records or stores audio.
 - **Browser speech recognition may send audio to the browser's maker.** Choose the on-device speech model to avoid that.
 - Transcripts are saved only when the user agrees, in that browser only. An unsaved conversation is kept in the tab so that a reload does not lose it, and is cleared when the conversation ends.
 - No analytics, cookies, accounts or third-party fonts. The Whisper model is downloaded from Hugging Face the first time it is used.
@@ -140,7 +140,7 @@ See [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 - The smallest Whisper model is weak in Mandarin: in our test it recognised the language correctly but got most of the words wrong. Use Medium or Large.
 - Environment profiles affect on-device recognition only. The browser's recogniser controls the microphone itself.
 - "Natural" and "Quick summary" need your own AI model. "Key points" selects phrases without rewriting them.
-- Dictionary words are inserted by substitution. When the model drops one, Convora shows a note.
+- Dictionary words are inserted by substitution. When the model drops one, ConvOra shows a note.
 
 ## Tests
 
@@ -165,4 +165,4 @@ Issues and pull requests are welcome. Run `npm test` and `npm run typecheck` fir
 
 ## Licence and thanks
 
-MIT for Convora's code. Mozilla's models and the fxtranslate engine are MPL-2.0. Full list: [THIRD-PARTY-NOTICES](public/THIRD-PARTY-NOTICES.md). Thanks to Mozilla and the Bergamot project, Greg Tatum, OpenAI, Hugging Face and Xenova, and Microsoft's ONNX Runtime team.
+MIT for ConvOra's code. Mozilla's models and the fxtranslate engine are MPL-2.0. Full list: [THIRD-PARTY-NOTICES](public/THIRD-PARTY-NOTICES.md). Thanks to Mozilla and the Bergamot project, Greg Tatum, OpenAI, Hugging Face and Xenova, and Microsoft's ONNX Runtime team.

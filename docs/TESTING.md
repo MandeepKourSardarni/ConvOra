@@ -2,7 +2,7 @@
 
 Tested in December 2026 on Chromium (Linux), using the production build served from a sub-path like GitHub Pages.
 
-**Not tested:** physical iPhone, iPad or Android devices, Safari, Firefox, Windows, macOS, real speech synthesis voices, a real ice rink, and a published GitHub Pages site. The iPhone checks below run in Chromium with an iPhone screen size and browser name; they test Convora's turn-taking logic, not Safari.
+**Not tested:** physical iPhone, iPad or Android devices, Safari, Firefox, Windows, macOS, real speech synthesis voices, a real ice rink, and a published GitHub Pages site. The iPhone checks below run in Chromium with an iPhone screen size and browser name; they test ConvOra's turn-taking logic, not Safari.
 
 - **Real in these tests:** the user interface, Mozilla's Mandarin/English and English/Hindi models, voice detection, the smallest Whisper model on recordings of a Mandarin and an English speaker, storage, offline mode, exports.
 - **Stand-ins:** the browser's own speech recogniser and voices, which test browsers do not have. They replay typed phrases and record what the app asked them to say.

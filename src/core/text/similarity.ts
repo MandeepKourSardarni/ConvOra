@@ -18,7 +18,7 @@ export function similarity(a: string, b: string): number {
 }
 
 /**
- * Remembers what Convora itself just said aloud so that the microphone hearing
+ * Remembers what ConvOra itself just said aloud so that the microphone hearing
  * it does not start a translation loop.
  */
 export class EchoGuard {
